@@ -1,0 +1,1110 @@
+
+:root {
+  --tinta: #24405c;
+  --crema: #fbfff4;
+  --cielo: #4f9be0;
+  --prado: #6fcf6a;
+  --roca: #7c7396;
+  --amarillo: #ffd21f;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: 'Nunito', system-ui, sans-serif;
+  color: var(--tinta);
+  text-align: center;
+  min-height: 100vh;
+  background: #8fe07e url("fondo.webp") center center / cover fixed;
+  overflow-x: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.pantalla {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 16px;
+  position: relative;
+}
+
+/* -------------------------
+   TÍTULOS Y TEXTOS
+------------------------- */
+
+h1,
+#turno-eleccion,
+.vs {
+  font-family: 'Lilita One', sans-serif;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: var(--amarillo);
+  -webkit-text-stroke: 2px #24508f;
+  paint-order: stroke fill;
+  text-shadow: 0 6px 0 #16335e;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+h2 {
+  font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+}
+
+h3 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+
+.jupa {
+  color: #ffffff;
+  text-shadow:
+    3px 3px 0 #3466af,
+    -1px -1px 0 #3466af;
+}
+
+.pokeball {
+  width: 0.85em;
+  height: 0.85em;
+  object-fit: contain;
+  -webkit-text-stroke: 0;
+  filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.25));
+  animation:
+    flotar 2.5s ease-in-out infinite,
+    pokeball-giro 4s ease-in-out infinite;
+}
+
+@keyframes flotar {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pokeball-giro {
+  0%, 80%, 100% {
+    rotate: 0deg;
+  }
+  100% {
+    rotate: 360deg;
+  }
+}
+
+.carino,
+h2,
+.marcador,
+.panel,
+dialog {
+  background: var(--crema);
+  border: 4px solid var(--tinta);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 0 0 3px #a9d8f5,
+    0 6px 0 #24405c55;
+}
+
+.carino {
+  padding: 8px 24px;
+}
+
+h2 {
+  padding: 10px 18px;
+}
+
+.subtitulo {
+  font-weight: 900;
+  color: white;
+  text-shadow: 2px 3px 4px #24405c;
+}
+
+/* -------------------------
+   BOTONES
+------------------------- */
+
+.btn {
+  font: 700 1.2rem 'Nunito', sans-serif;
+  color: var(--tinta);
+  background: var(--crema);
+  border: 4px solid var(--tinta);
+  border-radius: 14px;
+  padding: 12px 28px;
+  box-shadow:
+    inset 0 -6px 0 var(--prado),
+    0 5px 0 #24405c66;
+  cursor: pointer;
+  transition: transform .2s, background .2s;
+}
+
+.btn:hover:enabled {
+  background: #dff3ff;
+  transform: translateY(-2px);
+}
+
+.btn:active:enabled {
+  transform: translateY(2px);
+}
+
+.btn:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.btn.sec {
+  box-shadow: inset 0 -6px 0 var(--roca);
+}
+
+button:focus-visible {
+  outline: 4px solid white;
+  outline-offset: 3px;
+}
+
+/* -------------------------
+   PANTALLA DE PREPARACIÓN
+------------------------- */
+
+.duelo {
+  display: flex;
+  width: 100%;
+  max-width: 1000px;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.mitad {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.mitad h2 {
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vs {
+  font-size: 3.5rem;
+  -webkit-text-stroke: 2px #24508f;
+}
+
+.mitad.ok h2,
+.mitad.ok button {
+  display: none;
+}
+
+.mitad.ok::after {
+  content: 'Esperando al otro entrenador…';
+  font-size: 1.2rem;
+  font-weight: 900;
+  background: var(--crema);
+  border: 4px solid var(--tinta);
+  border-radius: 14px;
+  padding: 18px;
+  animation: pulso 1.2s infinite;
+}
+
+/* -------------------------
+   FOTOS DE ENTRENADORES
+------------------------- */
+
+.marco {
+  padding: 7px;
+  border-radius: 50%;
+  background: conic-gradient(
+    #fff,
+    #6fcf6a,
+    #4f9be0,
+    #fff,
+    #ffe07a,
+    #fff
+  );
+  animation: brillo 1.5s infinite alternate;
+  box-shadow: 0 5px 15px #24405c55;
+}
+
+.foto {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: #bfe6ff center / cover no-repeat;
+  display: grid;
+  place-items: center;
+  font-family: 'Lilita One', sans-serif;
+  font-size: 5rem;
+  color: white;
+  text-shadow: 2px 3px 5px #24405c;
+  overflow: hidden;
+}
+
+#foto {
+  width: 220px;
+  height: 220px;
+}
+
+/* -------------------------
+   SELECCIÓN DE POKÉMON
+------------------------- */
+
+#seleccion {
+  background:
+    linear-gradient(#ffffff20, #ffffff20),
+    url("fondo.webp") center / cover fixed;
+}
+
+#turno-eleccion {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+#rejilla {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 200px));
+  gap: 14px;
+  width: 100%;
+  max-width: 1100px;
+  justify-content: center;
+}
+
+.carta {
+  font: 700 1.1rem 'Nunito', sans-serif;
+  color: var(--tinta);
+  background: var(--crema);
+  border: 4px solid var(--tinta);
+  border-radius: 14px;
+  padding: 10px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #24405c55;
+  transition: transform .2s, background .2s;
+}
+
+.carta:hover {
+  background: #dff3ff;
+  transform: translateY(-6px);
+}
+
+.carta.ocupada {
+  filter: grayscale(1);
+  opacity: .45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.carta img {
+  display: block;
+  width: 100%;
+  height: 125px;
+  object-fit: contain;
+  filter: drop-shadow(0 7px 5px #24405c55);
+}
+
+.carta h3 {
+  font-family: 'Lilita One', sans-serif;
+  font-size: 1.3rem;
+  margin: 8px 0 2px;
+}
+
+/* -------------------------
+   VENTANA DE CONFIRMACIÓN
+------------------------- */
+
+dialog {
+  margin: auto;
+  width: min(92vw, 420px);
+  color: var(--tinta);
+  padding: 20px;
+  text-align: center;
+}
+
+dialog::backdrop {
+  background: #24405ccc;
+  backdrop-filter: blur(4px);
+}
+
+dialog p {
+  font-size: 1.3rem;
+  font-weight: 900;
+  margin: 8px 0 14px;
+}
+
+dialog .btn {
+  margin: 5px;
+}
+
+#vista img {
+  width: 190px;
+  height: 190px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 5px #24405c55);
+}
+
+/* -------------------------
+   BATALLA: FONDO Y MARCADORES
+------------------------- */
+
+#batalla {
+  justify-content: space-between;
+  gap: 12px;
+  background:
+    linear-gradient(#ffffff12, #ffffff12),
+    url("fondo.webp") center center / cover fixed;
+}
+
+.fila {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.marcadores {
+  align-items: stretch;
+  margin: 0 auto;
+}
+
+.marcador {
+  width: 48%;
+  min-height: 105px;
+  text-align: left;
+  font-weight: 700;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fbfff4ed;
+  border-radius: 18px;
+}
+
+/* Foto de Julio o Pablo */
+
+.foto-entrenador {
+  flex: 0 0 68px;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ffd21f;
+  background: #bfe6ff;
+  box-shadow: 0 3px 8px #24405c55;
+}
+
+.inicial-entrenador {
+  font-size: 1.8rem;
+  color: white;
+  background: var(--cielo);
+}
+
+.datos-marcador {
+  flex: 1;
+  min-width: 0;
+}
+
+.nombre-entrenador {
+  font-family: 'Lilita One', sans-serif;
+  font-size: 1.4rem;
+  color: #24508f;
+}
+
+.nombre-pokemon {
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--tinta);
+  margin-top: 2px;
+}
+
+/* Barra de vida */
+
+.barra {
+  height: 14px;
+  margin-top: 7px;
+  background: #d4dfd5;
+  border: 2px solid var(--tinta);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.barra i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #39b85b, #9be65a);
+  transition: width .7s, background .4s;
+}
+
+.datos-marcador small {
+  display: block;
+  font-size: .75rem;
+  margin-top: 3px;
+  font-weight: 900;
+}
+
+/* -------------------------
+   ARENA Y POKÉMON
+------------------------- */
+
+.arena {
+  position: relative;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex: 1;
+  min-height: 300px;
+  padding: 0 7% 15px;
+  margin: 0 auto;
+}
+
+.luchador {
+  width: min(40vw, 350px);
+  height: 100%;
+  min-height: 280px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  padding-bottom: 15px;
+  background: none;
+  z-index: 2;
+}
+
+/* Imagen del Pokémon: sin tarjeta ni fondo azul */
+
+.pokemon-batalla {
+  display: block;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 320px;
+  height: 300px;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  filter:
+    drop-shadow(0 10px 5px #183d2b88)
+    drop-shadow(0 0 9px #ffffff80);
+  transition: filter .2s;
+}
+
+/* El Pokémon de Pablo mira hacia Julio */
+
+#luch1 .pokemon-batalla {
+  transform: scaleX(-1);
+}
+
+/* Sombra en el suelo */
+
+.sombra-pokemon {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 65%;
+  height: 24px;
+  border-radius: 50%;
+  background: #244b3277;
+  filter: blur(8px);
+  z-index: 1;
+}
+
+/* -------------------------
+   PROYECTIL
+------------------------- */
+
+#proyectil {
+  position: absolute;
+  top: 30%;
+  left: 20%;
+  font-size: 4rem;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* -------------------------
+   PANEL DE ATAQUES
+------------------------- */
+
+.panel {
+  width: 100%;
+  max-width: 950px;
+  padding: 14px;
+  background: #fbfff4ed;
+  margin: 0 auto;
+}
+
+#mensaje {
+  font-size: 1.4rem;
+  font-weight: 900;
+  min-height: 2em;
+}
+
+#mensaje.pop {
+  animation: pulso .4s;
+}
+
+#turno {
+  font-family: 'Lilita One', sans-serif;
+  font-size: 1.4rem;
+  color: #24508f;
+  margin: 8px 0 12px;
+}
+
+#ataques {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.ataque {
+  font: 700 1rem 'Nunito', sans-serif;
+  color: var(--tinta);
+  background: #e8f5df;
+  border: 3px solid var(--tinta);
+  border-radius: 12px;
+  padding: 12px;
+  cursor: pointer;
+  box-shadow: inset 0 -4px 0 #8bcf78;
+  transition: transform .15s, background .15s;
+}
+
+.ataque:hover:enabled {
+  background: #d4edff;
+  transform: translateY(-2px);
+}
+
+.ataque:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+#ataques small {
+  display: block;
+  font-weight: 400;
+}
+
+/* -------------------------
+   ANIMACIONES DE COMBATE
+------------------------- */
+
+.ataca0 {
+  animation: ataca0 .7s;
+}
+
+.ataca1 {
+  animation: ataca1 .7s;
+}
+
+.dano {
+  animation: dano .9s;
+}
+
+.salta2 {
+  animation: salto .45s 2;
+}
+
+.salta {
+  animation: salto .8s infinite;
+}
+
+.lanza0 {
+  animation: lanza0 .7s;
+}
+
+.lanza1 {
+  animation: lanza1 .7s;
+}
+
+@keyframes ataca0 {
+  50% {
+    transform: translate(70px, -20px) scale(1.12);
+  }
+}
+
+@keyframes ataca1 {
+  50% {
+    transform: translate(-70px, -20px) scale(1.12);
+  }
+}
+
+@keyframes dano {
+  15%, 45%, 75% {
+    filter: sepia(1) saturate(9) hue-rotate(-50deg);
+    opacity: .5;
+    transform: translateX(-12px);
+  }
+
+  30%, 60%, 90% {
+    transform: translateX(12px);
+  }
+}
+
+@keyframes salto {
+  50% {
+    transform: translateY(-34px);
+  }
+}
+
+@keyframes lanza0 {
+  0% {
+    left: 20%;
+    opacity: 1;
+  }
+
+  100% {
+    left: 74%;
+    opacity: 1;
+  }
+}
+
+@keyframes lanza1 {
+  0% {
+    left: 74%;
+    opacity: 1;
+  }
+
+  100% {
+    left: 20%;
+    opacity: 1;
+  }
+}
+
+@keyframes pulso {
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+/* -------------------------
+   PANTALLA DE VICTORIA
+------------------------- */
+
+#ganador {
+  background:
+    linear-gradient(#ffffff12, #ffffff12),
+    url("fondo.webp") center center / cover fixed;
+}
+
+#titulo-ganador {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+}
+
+#campeon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#campeon img {
+  display: block;
+  width: min(65vw, 360px);
+  height: 300px;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 13px 7px #183d2b99)
+    drop-shadow(0 0 12px #ffffffaa);
+}
+
+.victoria-texto {
+  font-family: 'Lilita One', sans-serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: var(--amarillo);
+
+  -webkit-text-stroke: 1.5px #24508f;
+  paint-order: stroke fill;
+  text-shadow:
+    0 4px 0 #16335e,
+    0 7px 12px rgba(0, 0, 0, 0.35);
+
+  background: rgba(22, 51, 94, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  padding: 12px 30px;
+  border: 2px solid rgba(255, 203, 5, 0.65);
+  border-radius: 16px;
+
+  display: inline-block;
+  text-align: center;
+
+  box-shadow:
+    0 6px 0 rgba(22, 51, 94, 0.8),
+    0 10px 25px rgba(0, 0, 0, 0.3);
+
+  animation: victoria-entrada 0.6s cubic-bezier(.17, .67, .3, 1.4) both;
+}
+
+@keyframes victoria-entrada {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) translateY(20px);
+  }
+  70% {
+    transform: scale(1.1) translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* -------------------------
+   BRILLO DE LOS MARCOS
+------------------------- */
+
+@keyframes brillo {
+  from {
+    box-shadow: 0 0 12px 4px #fff;
+  }
+
+  to {
+    box-shadow: 0 0 42px 16px #fff3a0;
+  }
+}
+
+/* -------------------------
+   RESPONSIVE: MÓVILES
+------------------------- */
+
+@media (max-width: 700px) {
+  .pantalla {
+    padding: 12px;
+    gap: 13px;
+  }
+
+  .duelo {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mitad {
+    width: 100%;
+    flex: none;
+    gap: 10px;
+  }
+
+  .mitad h2 {
+    min-height: 0;
+  }
+
+  .vs {
+    font-size: 2.3rem;
+  }
+
+  #rejilla {
+    grid-template-columns: repeat(2, minmax(0, 200px));
+    gap: 10px;
+  }
+
+  .carta {
+    padding: 7px;
+    font-size: .95rem;
+  }
+
+  .carta img {
+    height: 100px;
+  }
+
+  .marcadores {
+    gap: 8px;
+  }
+
+  .marcador {
+    width: 50%;
+    padding: 8px;
+    gap: 7px;
+    min-height: 85px;
+  }
+
+  .foto-entrenador {
+    flex-basis: 43px;
+    width: 43px;
+    height: 43px;
+  }
+
+  .nombre-entrenador {
+    font-size: 1.05rem;
+  }
+
+  .nombre-pokemon {
+    font-size: .8rem;
+  }
+
+  .arena {
+    min-height: 240px;
+    padding: 0 2% 10px;
+  }
+
+  .luchador {
+    width: 48%;
+    min-height: 220px;
+    height: 220px;
+  }
+
+  .pokemon-batalla {
+    height: 220px;
+  }
+
+  .sombra-pokemon {
+    height: 17px;
+  }
+
+  .panel {
+    padding: 10px;
+  }
+
+  #mensaje {
+    font-size: 1.05rem;
+  }
+
+  #ataques {
+    gap: 7px;
+  }
+
+  .ataque {
+    font-size: .85rem;
+    padding: 9px 5px;
+  }
+
+  #campeon img {
+    height: 240px;
+  }
+
+  .foto {
+    width: 140px;
+    height: 140px;
+  }
+
+  #foto {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+/* -------------------------
+   MÓVILES MUY PEQUEÑOS
+------------------------- */
+
+@media (max-width: 380px) {
+  .marcador {
+    gap: 5px;
+    padding: 6px;
+  }
+
+  .foto-entrenador {
+    flex-basis: 35px;
+    width: 35px;
+    height: 35px;
+  }
+
+  .nombre-entrenador {
+    font-size: .9rem;
+  }
+
+  .nombre-pokemon {
+    font-size: .72rem;
+  }
+
+  .barra {
+    height: 11px;
+  }
+
+  .arena {
+    min-height: 200px;
+  }
+
+  .luchador {
+    height: 190px;
+    min-height: 190px;
+  }
+
+  .pokemon-batalla {
+    height: 190px;
+  }
+}
+
+/* -------------------------
+   REDUCIR MOVIMIENTO
+------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* -------------------------
+   DAÑO Y MENSAJES FLOTANTES
+------------------------- */
+
+.texto-combate {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 20;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+  font-family: 'Lilita One', sans-serif;
+  font-weight: 900;
+}
+
+/* NÚMERO DE DAÑO */
+
+.texto-danio {
+  color: #ff2020;
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  -webkit-text-stroke: 3px #000;
+  paint-order: stroke fill;
+  text-shadow: 3px 4px 0 #000;
+  animation: danoFlotante 1.3s ease-out forwards;
+}
+
+/* MENSAJE DE FALLO */
+
+.texto-fallo {
+  color: #fff;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  -webkit-text-stroke: 2.5px #000;
+  paint-order: stroke fill;
+  text-shadow: 3px 4px 0 #000;
+  animation: falloFlotante 1.5s ease-out forwards;
+}
+
+@keyframes danoFlotante {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 25px) scale(.6);
+  }
+
+  20% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.2);
+  }
+
+  35% {
+    transform: translate(-50%, -8px) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -75px) scale(1);
+  }
+}
+
+@keyframes falloFlotante {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 20px) scale(.7);
+  }
+
+  20% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.1);
+  }
+
+  35% {
+    transform: translate(-50%, -5px) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -65px) scale(1);
+  }
+}
+
+/* MENSAJE DE FALLO EN EL CENTRO */
+
+.texto-fallo {
+  position: absolute !important;
+  top: 15% !important;
+  left: 50% !important;
+  z-index: 100 !important;
+
+  width: max-content;
+  max-width: 95%;
+  text-align: center;
+
+  color: white;
+  font-family: 'Lilita One', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  -webkit-text-stroke: 2.5px black;
+  paint-order: stroke fill;
+  text-shadow: 3px 4px 0 black;
+
+  animation: falloFlotante 1.5s ease-out forwards !important;
+}
+
+@keyframes falloFlotante {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 20px) scale(.7);
+  }
+
+  20% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.1);
+  }
+
+  35% {
+    opacity: 1;
+    transform: translate(-50%, -5px) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -65px) scale(1);
+  }
+}
+
+/* Puntos en la card de cada jugador durante la lucha */
+.marcador .puntos {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #ffd84a;
+  color: #2b2100;
+  font-weight: 900;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+/* Mensaje de la pantalla de victoria */
+#ganador .victoria-texto {
+  max-width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  font-size: clamp(1.3rem, 5vw, 2rem);
+  font-weight: 900;
+}

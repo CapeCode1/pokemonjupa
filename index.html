@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokémon JuPa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<button id="silenciar" type="button" aria-label="Silenciar sonido"
+  style="position:fixed; top:10px; left:10px; z-index:1000; width:46px; height:46px;
+         border:none; border-radius:50%; background:rgba(0,0,0,.6); color:#fff;
+         font-size:22px; cursor:pointer;">🔊</button>
+
+<section id="listos" class="pantalla">
+  <p class="carino">Hecho con cariño por vuestro tito Antonio</p>
+  <h1 class="titulo">
+  Pokémon JuPa
+  <img class="pokeball" src="pokeball.png" alt="Pokéball">
+</h1>
+
+  <div class="duelo">
+    <div class="mitad m1">
+      <div class="marco"><div class="foto jugador0"></div></div>
+      <h2>¿Estás preparado para la batalla Julio?</h2>
+      <button class="btn listo">Estoy listo</button>
+    </div>
+
+    <b class="vs">VS</b>
+
+    <div class="mitad m2">
+      <div class="marco"><div class="foto jugador1"></div></div>
+      <h2>¿Estás preparado para la batalla Pablo?</h2>
+      <button class="btn listo">Estoy listo</button>
+    </div>
+  </div>
+</section>
+
+<section id="seleccion" class="pantalla" hidden>
+  <h2 id="turno-eleccion"></h2>
+  <p class="subtitulo">Elige tu Pokémon para el combate</p>
+  <div id="rejilla"></div>
+
+  <dialog id="confirmar">
+    <div id="vista"></div>
+    <p id="pregunta"></p>
+    <button class="btn" id="si">Sí, lo elijo</button>
+    <button class="btn sec" id="no">Elegir otro</button>
+  </dialog>
+</section>
+
+<section id="batalla" class="pantalla" hidden>
+  <div class="fila marcadores">
+    <div class="marcador" id="info0"></div>
+    <div class="marcador" id="info1"></div>
+  </div>
+
+  <div class="fila arena">
+    <div class="luchador" id="luch0"></div>
+    <div class="luchador" id="luch1"></div>
+    <span id="proyectil"></span>
+  </div>
+
+  <div class="panel">
+    <div id="mensaje" aria-live="polite">¡Que comience el combate!</div>
+    <h3 id="turno"></h3>
+    <div id="ataques"></div>
+  </div>
+</section>
+
+<section id="ganador" class="pantalla" hidden>
+  <h1 id="titulo-ganador"></h1>
+  <div class="marco"><div class="foto" id="foto"></div></div>
+  <div id="campeon" class="salta"></div>
+  <p class="victoria-texto">¡Ha ganado el combate!</p>
+  <button class="btn" id="otra">Jugar de nuevo</button>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
